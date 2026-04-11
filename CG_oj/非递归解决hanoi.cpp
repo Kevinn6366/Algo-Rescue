@@ -142,7 +142,7 @@ int main()
             tempTsk.y=curr.y;
             tempTsk.z=curr.z;
             push(myStack,tempTsk);
-            
+
             tempTsk.n=curr.n-1;
             tempTsk.x=curr.x;
             tempTsk.y=curr.z;
