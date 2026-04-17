@@ -246,21 +246,42 @@ void swapChild(BiTree root)
 void getNumOfLeafOnSpecifiedLevel(BiTree root, int level, char leaves[], int &i)
 {
     // static int i = 0;  // 在递归函数中，不要轻易使用static变量
-    
-
+    if(root==NULL){
+        return NULL;
+    }
+    if(leval==1){
+         if(root->lchild==NULL&&root->rchild==NULL){
+            levals[i++]=root->data;
+        }
+        return ;
+    }
+   
+    getNumOfLeafOnSpecifiedLevel(root->lchild,leval-1,levals,i);
+    getNumOfLeafOnSpecifiedLevel(root->lchild,leval-1,levals,i);
 }
 
 // Function8--判断两棵二叉树是否相等（形状一样，并且所有对应结点的值都相等），相等返回1，不等返回0
 int isSame(BiTree root1, BiTree root2)
 {
-    
-
+    if(root1==NULL && root2==NULL){
+        return 1;
+    }
+    if(root1==NULL || root2==NULL){
+        return 0;
+    }
+    return (root1->data==root2->data)&&isSame(root1->lchild,root2->lchild)&&isSame(root1->rchild,root2->rchild);
 }
 
 // Function9--判断两棵二叉树是否相似（形状一样，但各结点的值并不完全相同）
 int isSimilar(BiTree root1, BiTree root2)
 {
-    
+      if(root1==NULL && root2==NULL){
+        return 1;
+    }
+    if(root1==NULL || root2==NULL){
+        return 0;
+    }
+    return isSame(root1->lchild,root2->lchild) && isSame(root2->lchild,root2->rchild);
 
 }
 
